@@ -11,7 +11,7 @@
 * The next is by using structs with constructors, using typed struct to declare a typed structure, constructor parameters to be used for automatically initializing the members via the syntax of "self.parameter = value", member functions to be defined inline, and using "_ _self_" for reference to instance members. 
 
 * For struct inheritance you can use the syntax of "&ParentStruct" so that child structs inherit the parent members and their methods.
-*  
+
 * For using functions and parameters, you can use a "_tuple_" syntax for holding multiple values, using the "_args.size()_" syntax to get the length of the tuple, using a "%k" format specifier for generic types, and keeping note that variadic functions use the "_auto_" keyword with the pointer syntax. 
 * For variable declaration in _C-Triangle_, it supports the standard types such as "_int_", "_float_", "_string_", etc, along with the familiar declaration and syntax. 
 
