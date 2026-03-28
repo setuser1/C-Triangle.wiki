@@ -1,11 +1,66 @@
-# **Welcome to the _The-Hypotenuse-Compiler_ wiki!**
-## This is where you will find everything you need to know about the _Hypotenuse compiler!_
+# 👑 The Hypotenuse Compiler Wiki
 
+This wiki mirrors the official **C△ (C Triangle)** language reference and the **Hypotenuse Compiler** documentation from `github/setuser1/The-Hypotenuse-Compiler`.
 
-## Syntax:
-The syntax of the _C Triangle_ is the set of rules defining how statements in the programming language is structured, with key components like keywords, operators, etc, allowing for the computer to understand and execute the code given. Having the correct syntax is **CRUCIAL** to the code, one single mistake can prevent a program from running entirely. **_Check other pages for more detailed explanations_**
+---
 
-### Library importing
-> Libraries can be imported through two different ways, firstly through the _using_ keyword. The _using_ keyword imports the C Triangle specific .plib libraries with their own set of features. The syntax of writing .plib libraries is majorly the same as in a regular .ctri file. It gains special features however just like in header files from C/C++. The second way of importing is of course through the preprocessor macro "_#include_", which imports header files from C **only**.
+## 📌 What is C△?
 
-### Assembly
+C△ is a systems programming language that extends C11 with modern features while maintaining near-complete compatibility. It compiles C△ source to C and assembly, leveraging GCC and NASM to produce native Linux ELF x86_64 binaries.
+
+Core principles:
+
+- Explicit over implicit
+- Simple over clever
+- Extensible over fixed
+
+---
+
+## 🧩 Compiler Overview
+
+The Hypotenuse Compiler (C△) pipeline includes:
+
+- Lexer + parser
+- Semantic analysis
+- Compiler passes (AST transforms, type checking)
+- C code backend and assembly emission
+- Runtime support (memory model, stdlib)
+
+For detailed compiler internals, see `docs/compiler.md` in the source repository.
+
+---
+
+## 📚 Docs included here
+
+- `Home.md` (intro + links)
+- `Structs.md` (struct type reference)
+- `keywords.md` (keyword reference)
+- `syntax.md` (syntax guide)
+- `types.md` (type system)
+- `memory.md` (memory model)
+- `assembly.md` (inline asm guide)
+- `stdlib.md` (standard library)
+- `compiler.md` (compiler architecture + CLI)
+- `errors.md` (error reference)
+
+---
+
+## 🚀 Getting Started
+
+1. Write C△ code in `*.ctri` files.
+2. Use `c△c` (Hypotenuse compiler) to build to C/assembly.
+3. Link with GCC/NASM to produce binary.
+
+---
+
+## 🧭 Navigation
+
+- [Structs](Structs.md)
+- [Keywords](keywords.md)
+- [Syntax](syntax.md)
+- [Types](types.md)
+- [Memory](memory.md)
+- [Assembly](assembly.md)
+- [Stdlib](stdlib.md)
+- [Compiler](compiler.md)
+- [Errors](errors.md)
