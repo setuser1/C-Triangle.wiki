@@ -1,12 +1,12 @@
-# 👑 The Hypotenuse Compiler Wiki
+# The Hypotenuse Compiler Wiki
 
-This wiki mirrors the official **C△ (C Triangle)** language reference and the **Hypotenuse Compiler** documentation from `github/setuser1/The-Hypotenuse-Compiler`.
+This wiki mirrors the official **C Triangle** language reference and the **Hypotenuse Compiler** documentation from `github/setuser1/The-Hypotenuse-Compiler`.
 
 ---
 
-## 📌 What is C△?
+## What is C Triangle?
 
-C△ is a systems programming language that extends C11 with modern features while maintaining near-complete compatibility. It compiles C△ source to C and assembly, leveraging GCC and NASM to produce native Linux ELF x86_64 binaries.
+C Triangle (C) is a systems programming language that extends C11 with modern features while maintaining near-complete compatibility. It compiles C source to C and assembly, leveraging GCC and NASM to produce native Linux ELF x86_64 binaries.
 
 Core principles:
 
@@ -16,9 +16,9 @@ Core principles:
 
 ---
 
-## 🧩 Compiler Overview
+## Compiler Overview
 
-The Hypotenuse Compiler (C△) pipeline includes:
+The Hypotenuse Compiler (C) pipeline includes:
 
 - Lexer + parser
 - Semantic analysis
@@ -30,7 +30,7 @@ For detailed compiler internals, see `docs/compiler.md` in the source repository
 
 ---
 
-## 📚 Docs included here
+## Docs included here
 
 - `Home.md` (intro + links)
 - `Structs.md` (struct type reference)
@@ -45,15 +45,15 @@ For detailed compiler internals, see `docs/compiler.md` in the source repository
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
-1. Write C△ code in `*.ctri` files.
-2. Use `c△c` (Hypotenuse compiler) to build to C/assembly.
+1. Write C code in `*.ctri` files.
+2. Use the Hypotenuse compiler to build to C/assembly.
 3. Link with GCC/NASM to produce binary.
 
 ---
 
-## 🧭 Navigation
+## Navigation
 
 - [Structs](Structs.md)
 - [Keywords](keywords.md)
