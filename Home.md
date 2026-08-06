@@ -23,7 +23,7 @@ C Triangle (C△) is a systems programming language that extends C11 with modern
 The compiler is called **The Hypotenuse Compiler**.
 
 - Documentation: <https://hypotenuse.mintlify.app>
-- Source: <https://github.com/setuser1/The-Hypotenuse-Compiler>
+- Source: <https://github.com/setuser1/C-Triangle>
 
 ---
 
