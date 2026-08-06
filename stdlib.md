@@ -1,48 +1,52 @@
-# 📦 C△ Standard Library (plstd)
+# C Triangle Standard Library (plstd)
 
 <p align="center">
-  <img src="../assets/logo.jpg" alt="C△ Logo" width="120"/>
+  <img src="../assets/logo.png" alt="C△ Logo" width="120"/>
 </p>
 
-**plstd** is the C△ standard library. It is implemented in C△ itself, with `asm` blocks only where syscalls or low-level primitives are needed.
+> **Source of truth**: <https://hypotenuse.mintlify.app> supersedes this wiki. When this wiki conflicts with the Mintlify docs, the Mintlify docs win.
+
+**plstd** is the C Triangle standard library. It is implemented in C Triangle itself, with `asm` blocks only where syscalls or low-level primitives are needed.
+
+Unlike C/C++ headers (`.h` / `.hpp`), plstd libraries are written in C Triangle and can use all C Triangle features: `dynam` arrays, `typed struct` inheritance, custom types, etc. Libraries share the same language as user code — no separate preprocessor, header syntax, or implementation file needed. A `.plib` is complete and self-contained.
 
 ---
 
-## 📥 Importing plstd
+## Importing plstd
 
 ```c
-// Globalize all of plstd 🌍
-show plstd
+// Import all from plstd
+using <plstd>;
 
-// Globalize one module
-show lib:io
+// Import specific function
+using printd from <plstd>;
 
-// Explicit access without globalizing
-lib:printd(42);
+// Explicit access - function@lib syntax
+printd@lib("value: %d\n", 42);
 ```
 
-> 💡 The compiler auto-imports what you use — manual imports are optional style.
+> The compiler auto-imports what you use — manual imports are optional style.
 
 ---
 
-## 🖨️ Output Functions
+## Output Functions
 
 ### `printd(value)` — Type-aware Print
 
-Prints any value, auto-detecting its type. 🔮
+Prints any value, auto-detecting its type.
 
 ```c
 printd(42);           // prints: 42
-printd("hello");      // prints: hello
-printd(3.14);         // prints: 3.14
-printd('A');          // prints: A
+printd("hello");    // prints: hello
+printd(3.14);        // prints: 3.14
+printd('A');         // prints: A
 ```
 
 ---
 
 ### `printfs(format, ...)` — Formatted / f-string Print
 
-Supports `{expr}` f-string interpolation and `%`-style format specifiers. 🎨
+Supports `{expr}` f-string interpolation and `%`-style format specifiers.
 
 ```c
 string name = "world";
@@ -53,10 +57,15 @@ printfs("x = %d\n", x);           // x = 42
 printfs("{x} squared = {x*x}\n"); // 42 squared = 1764
 ```
 
+> `printfs` is designed but not yet implemented.
+
 ---
 
-## 🔗 plstd Implementation
+## plstd Implementation
 
-- Written entirely in base **C△** + `asm` blocks for syscalls
-- Located in `PLIBS/` system path: `/usr/lib/PLIBS/`
+- Written entirely in base **C Triangle** + `asm` blocks for syscalls
+- Located in `PLIBS/` folder (e.g., `PLIBS/printd.plib`)
+- System path: `/usr/lib/PLIBS/`
 - User libraries: `~/.local/lib/PLIBS/`
+
+> The `PLIBS/` directory holds all `.plib` library files. User libraries go in `~/.local/lib/PLIBS/`, system libraries in `/usr/lib/PLIBS/`.
