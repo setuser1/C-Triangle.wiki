@@ -1,7 +1,7 @@
-# C Triangle Structs
+# i++ Structs
 
 <p align="center">
-  <img src="../assets/logo.png" alt="C△ Logo" width="120"/>
+  <img src="../assets/logo.png" alt="i++ Logo" width="120"/>
 </p>
 
 > **Source of truth**: <https://hypotenuse.mintlify.app> supersedes this wiki. When this wiki conflicts with the Mintlify docs, the Mintlify docs win.
@@ -10,7 +10,7 @@
 
 ## Compiler Status
 
-Only standard C11 struct declarations (fields only) work via the C11 baseline. The following C Triangle struct extensions are **designed but not yet implemented**:
+Only standard C11 struct declarations (fields only) work via the C11 baseline. The following i++ struct extensions are **designed but not yet implemented**:
 
 - Plain struct constructors, `init`/`end` lifecycle hooks, and member functions
 - `typed struct` inheritance (single and multiple)
@@ -39,7 +39,7 @@ p.y = 10;
 
 ## Plain Struct (Designed; not yet implemented)
 
-The full C Triangle plain struct design includes constructors, member functions, and lifecycle hooks:
+The full i++ plain struct design includes constructors, member functions, and lifecycle hooks:
 
 ```c
 struct Vec2(float x, float y) {
@@ -105,4 +105,4 @@ These rules describe the designed behavior:
 - Struct fields are accessed with `obj.field`.
 - `self` can be used in method bodies.
 - `init()` is run at construction; `end()` is run at destruction.
-- `%k` format specifier exists for `auto` type (not struct-specific but related to C Triangle type inference).
+- `%k` format specifier exists for `auto` type (not struct-specific but related to i++ type inference).

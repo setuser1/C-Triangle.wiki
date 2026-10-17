@@ -1,29 +1,29 @@
-# C Triangle Syntax Guide
+# i++ Syntax Guide
 
 <p align="center">
-  <img src="../assets/logo.png" alt="C△ Logo" width="120"/>
+  <img src="../assets/logo.png" alt="i++ Logo" width="120"/>
 </p>
 
-> **Source of truth**: <https://hypotenuse.mintlify.app> supersedes this wiki. When this wiki conflicts with the Mintlify docs, the Mintlify docs win.
-
-A complete reference for C Triangle syntax. C Triangle inherits C11 syntax and extends it with new constructs.
+A complete reference for i++ syntax with examples. i++ inherits C11 syntax and extends it with new constructs.
 
 ---
 
 ## File Extensions
 
-| Extension | Purpose |
-|-----------|---------|
-| `.ctri` | C Triangle source file |
-| `.plib` | C Triangle library file |
+| Extension | Purpose         |
+| --------- | --------------- |
+| `.ix`   | i++ source file  |
+| `.ih`   | i++ library file |
 
-The compiler detects whether a file is an **executable** (has a `main` function) or a **library** (`.plib` extension). Library files are written in C Triangle using the same features as regular code — there is no separate header syntax, preprocessor, or implementation file. A `.plib` is complete and self-contained.
+The compiler detects whether a file is an **executable** (has a `main` function) or a **library** (`.ih` extension).
+
+> Library files (`.ih`) are written in i++ using the same features as regular code: `dynam` arrays, `typed struct` inheritance, custom types, etc. Unlike C/C++ headers, there's no separate header syntax, preprocessor, or implementation file — a `.ih` file is complete and self-contained.
 
 ---
 
 ## Base Functions
 
-These functions are built into the language itself, not part of plstd.
+These functions are built into the language itself, not part of iodine.
 
 ### `len(collection)` — Length
 
@@ -40,36 +40,34 @@ tuple t = [1, "hi", 3.14];
 int t_len = len(t);    // t_len = 3
 ```
 
-> `tuple` and `len()` on tuples are not yet implemented.
-
 ---
 
 ## Imports
 
 ```c
-// Import all from a system library (PLIBS/)
-using <plstd>;
+// Import a standard library file by filename
+using <iodine/printd>
 
 // Import specific function from a system library
-using printd from <plstd>;
+using printd from <iodine/printd>
 
 // Import from a local library
-using helper from "utils";
+using helper from "utils"
 
 // Globalize an entire library (all symbols in scope)
-expose plstd;
+expose printd
 
 // Globalize a specific namespace from a library
-expose io@plstd;
+expose printd@lib;
 
 // Explicit access - function@namespace syntax
 printd@lib("value: %d\n", 42);
 
 // Intra-file variable import
-using functionName&myVar;
+using functionName&myVar
 ```
 
-> The compiler auto-imports what is used. Manual imports are optional style.
+> The compiler auto-imports what is used. That includes all functions and variables referenced in a file. If none are present, the compiler will not insert them.
 
 ---
 
@@ -81,18 +79,16 @@ int x = 5;
 float pi = 3.14;
 char c = 'A';
 
-// C Triangle string type
+// i++ string type *NEW*
 string name = "Hypotenuse";
 
-// Dynamic / inferred type
+// Dynamic / inferred type *NEW*
 auto value = 42;
 auto label = "hello";
 
-// Multiple variable packing
+// Multiple variable packing *NEW*
 auto x, z, w = 10;   // all three initialized to 10
 ```
-
-> `auto` is not yet implemented.
 
 ---
 
@@ -127,13 +123,11 @@ int add(int a, int b) {
     return a + b;
 }
 
-// Variadic argument stream
+// Variadic argument stream *NEW*
 int sum(tuple args*) {
     // args is a pointer to the argument stream
 }
 ```
-
-> `tuple` is not yet implemented.
 
 ---
 
@@ -147,8 +141,6 @@ lamb add(int a, int b) = a + b;
 
 auto result = double(5);  // result = 10
 ```
-
-> `lamb` is not yet implemented.
 
 ---
 
@@ -169,8 +161,6 @@ struct Point(int x, int y) {
     end {...}
 }
 ```
-
-> Plain C11 structs (fields only) work. Constructors, `init`/`end`, and member functions are not yet implemented.
 
 ### Typed Struct (Native Type + Inheritance)
 
@@ -200,8 +190,6 @@ typed struct PoliceDog&Dog&Animal(string name, int badge) {
 }
 ```
 
-> `typed struct` is not yet implemented.
-
 ---
 
 ## Memory
@@ -222,8 +210,6 @@ autoremove allocate int p[10];
 int* q = &p;   // q becomes a plain variable, p drops
 ```
 
-> `autoremove` and Robbery are not yet implemented.
-
 ---
 
 ## Dynamic Arrays (`dynam`)
@@ -235,6 +221,8 @@ numbers.remove(0);
 int count = len(numbers);
 ```
 
+> `len()` is a base function — built into the language.
+
 ---
 
 ## Tuples
@@ -244,18 +232,29 @@ tuple t = [1, "hello", 3.14];
 int count = len(t);   // count = 3
 ```
 
-> `tuple` is not yet implemented.
+> `len()` is a base function — built into the language.
 
 ---
 
 ## Inline Assembly (`asm`)
 
 ```c
-asm int addInts(int a, int b) {
+asm addInts(int a, int b) {
     syntax x86_64_linux
+    .section .text
+    mov rax, a
+    mov rbx, b
+    add rax, rbx
+    return
+}
+
+// Anonymous assembly block
+asm {
+    .syntax x86_64_linux
+    section .data
+    char[20] msg = "Hello, World!\n"
     section .text
-    int scratch = 0
-    return a + b
+    ; assembly code here
 }
 ```
 
@@ -266,18 +265,18 @@ See [assembly.md](assembly.md) for full details.
 ## Namespace Access
 
 ```c
-// Access a namespace member with '@' (function@namespace)
+// Access a namespace member with '@' (namespace@function)
 random@mySpace()
 
-// Expose plstd library (all symbols global)
-expose plstd;
+// Expose a standard library file (all symbols global)
+expose printd
 
 // Expose a specific namespace
-expose mySpace;
+expose mySpace
 random()   // now accessible directly
 
 // Declare a space
 space mySpace {
-    int myspacevar = 0;
+	int myspacevar = 0;
 }
 ```

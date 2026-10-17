@@ -1,21 +1,19 @@
-# C Triangle Memory Model
+# i++ Memory Model
 
 <p align="center">
-  <img src="../assets/logo.png" alt="C△ Logo" width="120"/>
+  <img src="../assets/logo.png" alt="i++ Logo" width="120"/>
 </p>
 
-> **Source of truth**: <https://hypotenuse.mintlify.app> supersedes this wiki. When this wiki conflicts with the Mintlify docs, the Mintlify docs win.
-
-C Triangle gives you full control over memory while adding safer, more expressive tools on top of raw C heap management.
+i++ gives you full control over memory while adding safer, more expressive tools on top of raw C heap management.
 
 ---
 
 ## Stack vs Heap
 
-| Location | How | Notes |
-|----------|-----|-------|
-| Stack | Normal variable declaration | Freed automatically on scope exit |
-| Heap | `allocate` keyword | Must be freed manually or via `autoremove` |
+| Location | How                         | Notes                                      |
+| -------- | --------------------------- | ------------------------------------------ |
+| Stack    | Normal variable declaration | Freed automatically on scope exit          |
+| Heap     | `allocate` keyword          | Must be freed manually or via `autoremove` |
 
 ---
 
@@ -31,7 +29,7 @@ allocate int x(64);  // allocates a single int with 64 bytes
 ```
 
 | Syntax | Meaning |
-|--------|---------|
+| ------ | ------- |
 | `allocate int buf[64]` | Array of 64 `int` elements |
 | `allocate int x(64)` | Single variable with 64-byte size |
 
@@ -45,7 +43,7 @@ x = 42;
 free(x);   // manually release
 ```
 
-Forgetting to `free` heap memory is a memory leak. Use `autoremove` to avoid this.
+> Forgetting to `free` heap memory is a memory leak. Use `autoremove` to avoid this.
 
 ---
 
@@ -59,9 +57,7 @@ autoremove allocate int buf[512];
 // free is inserted automatically after last use
 ```
 
-No runtime overhead — the free is inserted at compile time via static analysis.
-
-> `autoremove` is designed but not yet implemented.
+> No runtime overhead — the free is inserted at compile time via static analysis.
 
 ---
 
@@ -79,18 +75,16 @@ int* backup = &data;
 // data is gone — no double-free risk
 ```
 
-The compiler's simulation pass validates robbery to prevent use-after-free and double-free.
-
-> Robbery is designed but not yet implemented.
+> The compiler's simulation pass validates robbery to prevent use-after-free and double-free.
 
 ---
 
 ## Lifecycle Summary
 
 ```
-[allocate]  ->  [use]  ->  [free]          <- manual
-[autoremove allocate]  ->  [use]  ->  [auto-free at last use]  <- simulation pass
-[autoremove]  ->  [robbery]  ->  [plain heap variable]  <- ownership transfer
+[allocate]  →  [use]  →  [free]          ← manual
+[autoremove allocate]  →  [use]  →  [auto-free at last use]  ← simulation pass
+[autoremove]  →  [robbery]  →  [plain heap variable]  ← ownership transfer
 ```
 
 ---
